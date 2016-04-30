@@ -32,7 +32,8 @@
 |/login|get|showSignIn|登陆界面|
 |/signup|get|showSignup|注册界面|
 |/logout|get|handleLogout|注销登陆并返回登录页面|
-|/user/:username/:worktitle|get|showWorkPage|渲染作品界面并返回作品对象|
+|/user/:username/artwork_create|get|showWorkPage|渲染作品创建页，模板可用变量为当前用户名`username`|
+|/user/:username/:worktitle|get|showWorkPage|渲染作品详情页，模板可用变量有当前用户名`username`，作品名`workTitle`和作者名`author`|
 
 ###User表操作
 
@@ -42,13 +43,13 @@
 |/handle_sign_up|post|handleSignUp|提交`username`和`password`两个参数进行注册|
 |/handle_user_query|post|handleQuery|提交`username`参数，以json格式返回用户信息(key与User表字段相同)|
 |/handle_user_update|post|handleUpdate|提交`email`、`password`、`username`、`descript`参数，更新用户信息|
-|/handle_user_delete|post|handleDelete|提交username参数，删除该用户|
+|/handle_user_delete|post|handleDelete|提交`username`参数，删除该用户|
 
 ###ArtWork表操作
 
 |url (以localhost:3000为根目录)|请求方法|函数|描述|
 |:---:|:---:|:---:|:---:|
-|/:username/handle_artwork_create|post|handleCreate|发送图片`img`和作品名字`workTitle`，创建新作品|
+|/:username/handle_artwork_create|post|handleCreate|发送图片`img`和作品名字`workTitle`以及可选字段`tags`(多个标签逗号隔开)，创建新作品|
 |/:username/handle_artwork_update|post|handleUpdate|发送图片`img`和`workTitle`、`tags`(多个标签逗号隔开)参数，更新作品信息|
 |/:username/handle_artwork_delete|post|handleDelete|发送`workTitle`参数，删除作品|
 |/handle_artwork_query|post|handleQuery|发送`author`和`workTitle`参数，返回作品信息(json)|
