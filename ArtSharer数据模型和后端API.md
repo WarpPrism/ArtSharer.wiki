@@ -50,6 +50,7 @@
 |url (以localhost:3000为根目录)|请求方法|函数|描述|
 |:---:|:---:|:---:|:---:|
 |/:username/handle_artwork_create|post|handleCreate|发送图片`img`和作品名字`workTitle`以及可选字段`tags`(多个标签逗号隔开)，创建新作品|
-|/:username/handle_artwork_update|post|handleUpdate|发送图片`img`和`workTitle`、`tags`(多个标签逗号隔开)参数，更新作品信息|
+|/:username/handle_artwork_update|post|handleUpdate|发送图片`img`和`workTitle`、`tags`(多个标签逗号隔开)参数，更新作品信息，然后返回更新后作品的url|
 |/:username/handle_artwork_delete|post|handleDelete|发送`workTitle`参数，删除作品|
 |/handle_artwork_query|post|handleQuery|发送`author`和`workTitle`参数，返回作品信息(json)|
+|/handle_artwork_query_with_username|post|handleQueryByAuthor|发送`author`、`startFrom`和`endAt`参数，按照时间由近到远返回作品查询结果(json)|
