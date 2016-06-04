@@ -18,6 +18,7 @@
 |:---:|:---:|:---:|
 |作品名|workTitle|String|
 |作者|author|String|
+|简介|descript|String|
 |是否Fork|isFork|Boolean|
 |从谁那里Fork过来|forkFrom|String|
 |作品位置|url|String|
@@ -54,3 +55,4 @@
 |/:username/handle_artwork_delete|post|handleDelete|发送`workTitle`参数，删除作品|
 |/handle_artwork_query|post|handleQuery|发送`author`和`workTitle`参数，返回作品信息(json)|
 |/handle_artwork_query_with_username|post|handleQueryByAuthor|发送`author`、`startFrom`和`endAt`参数，按照时间由近到远返回作品查询结果(json)|
+|/handle_artwork_query_with_interval|post|handleQueryByInterval|发送`startFrom`和`endAt`参数，按照时间由近到远返回所有人作品查询结果(json)|
