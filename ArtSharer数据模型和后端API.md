@@ -33,6 +33,8 @@
 |/login|get|showSignIn|登陆界面|
 |/signup|get|showSignup|注册界面|
 |/logout|get|handleLogout|注销登陆并返回登录页面|
+|/worklist|get|showWorkListPage|渲染作品列表页，返回作品数`count`|
+|/user/:username|get|showUserPage|渲染个人页面，返回用户信息(json)|
 |/user/:username/artwork_create|get|showWorkPage|渲染作品创建页，模板可用变量为当前用户名`username`|
 |/user/:username/:worktitle|get|showWorkPage|渲染作品详情页，模板可用变量有当前用户名`username`，作品名`workTitle`和作者名`author`|
 
