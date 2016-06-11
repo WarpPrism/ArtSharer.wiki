@@ -11,6 +11,7 @@
 |粉丝|followers|Array(String)|
 |关注的人|starArtists|Array(String)|
 |关注的作品|starWorks|Array(String)|
+|最近一次活跃时间|lastActiveTime|Date|
 
 ###表 Artwork
 
@@ -47,6 +48,7 @@
 |/handle_user_query|post|handleQuery|提交`username`参数，以json格式返回用户信息(key与User表字段相同)|
 |/handle_user_update|post|handleUpdate|提交`email`、`password`、`username`、`descript`参数，更新用户信息|
 |/handle_user_delete|post|handleDelete|提交`username`参数，删除该用户|
+|/handle_active_users_query|get|handleActiceUsersQuery|返回一周内有创建或者更新过作品的用户，以数组形式按照时间从近到远返回十个用户|
 
 ###ArtWork表操作
 
